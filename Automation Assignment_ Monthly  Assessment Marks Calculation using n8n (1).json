@@ -1,0 +1,376 @@
+{
+  "name": "Automation Assignment: Monthly  Assessment Marks Calculation using n8n",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Monthly Assessment Form - Innomatics Research Labs",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Student name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "course type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "data science"
+                  },
+                  {
+                    "option": "data analytics "
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": " Enter your marks for Python",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Enter your marks for EDA",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Enter your marks for SQL",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Enter your marks for POWER BI",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Enter your marks for Advanced statistics",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Enter your marks for Machine Learning (ML)",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Enter your marks for ANN",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Enter your marks for CNN",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Enter your marks for NLP",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Enter your marks for Generative AI (GenAI)",
+              "fieldType": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -320,
+        0
+      ],
+      "id": "efbbd005-6dbf-4f70-a627-b9f9cda25665",
+      "name": "On form submission",
+      "webhookId": "4684efb5-b14d-4730-9203-60c1b01c4c42"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "402445be-5f25-4339-9ea8-dd8c0e9ed951",
+              "leftValue": "={{ $json['course type'] }}",
+              "rightValue": "data science",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "d5129a84-f10b-4582-96ef-9d3ccbe11bcf",
+              "leftValue": "={{ $json['course type'] }}",
+              "rightValue": "data analytics",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "aacfba8e-d578-4cd8-934e-29ab5d1da47c",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "7b4a7c1e-d864-4db5-9fa7-da4058938f68",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -96,
+        16
+      ],
+      "id": "389cf895-66a4-4083-91ef-4c3b8b0955e1",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# -----------------------------\n# Average Marks Calculator (Data Analytics)\n# -----------------------------\n\n# Example JSON data (replace this with your input)\ndata = {\n    \"Student name\": \"Vennela\",\n    \"course type\": \"data analytics\",\n    \"Enter your marks for Python\": 75,\n    \"Enter your marks for EDA\": 78,\n    \"Enter your marks for SQL\": 77,\n    \"Enter your marks for POWER BI\": 79,\n    \"Enter your marks for Advanced statistics\": 87\n}\n\n# Define DA modules\nmodules = [\n    \"Enter your marks for Python\",\n    \"Enter your marks for EDA\",\n    \"Enter your marks for SQL\",\n    \"Enter your marks for POWER BI\",\n    \"Enter your marks for Advanced statistics\"\n]\n\n# Extract marks from JSON\nmarks = [float(data.get(module, 0)) for module in modules]\n\n# Calculate average\naverage = sum(marks) / len(marks)\n\n# Determine eligibility\nif average > 70:\n    message = \"🎉 Congratulations! You are eligible for the placement drive.\"\nelse:\n    message = \"⚠ You are not eligible. Please focus on modules with lower marks.\"\n\n# Prepare JSON result\nresult = {\n    \"student_name\": data.get(\"Student name\", \"Unknown\"),\n    \"course_type\": data.get(\"course type\", \"Unknown\"),\n    \"marks\": marks,\n    \"average_marks\": average,\n    \"message\": message\n}\n\n# Print or return result\nprint(result)\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        144,
+        -64
+      ],
+      "id": "84014db2-cd3f-4d66-8ee8-bd58829b684f",
+      "name": "average marks of da"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# -----------------------------\n# Average Marks Calculator (Data Science) for n8n\n# -----------------------------\n\n# Get data from previous node\ndata = _data  # n8n automatically passes form data as _data\n\n# Define DS modules\nmodules = [\n    \"Enter your marks for Machine Learning (ML)\",\n    \"Enter your marks for ANN\",\n    \"Enter your marks for CNN\",\n    \"Enter your marks for NLP\",\n    \"Enter your marks for Generative AI (GenAI)\"\n]\n\n# Extract marks safely\nmarks = []\nfor module in modules:\n    try:\n        marks.append(float(data.get(module, 0)))\n    except ValueError:\n        marks.append(0)\n\n# Calculate average\naverage = sum(marks) / len(marks)\n\n# Determine eligibility\nif average > 70:\n    message = \"🎉 Congratulations! You are eligible for the placement drive.\"\nelse:\n    message = \"⚠ You are not eligible. Please focus on modules with lower marks.\"\n\n# Prepare result\nresult = {\n    \"student_name\": data.get(\"Student name\", \"Unknown\"),\n    \"course_type\": data.get(\"course type\", \"Unknown\"),\n    \"marks\": marks,\n    \"average_marks\": average,\n    \"message\": message\n}\n\n# ✅ Return as a list of dicts (required by n8n)\nreturn [{\"json\": result}]\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        128,
+        128
+      ],
+      "id": "47e46655-cb8a-48f2-a084-abfa92cc6447",
+      "name": "average marks for ds"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json[\"average_marks\"] }}",
+                    "rightValue": 70,
+                    "operator": {
+                      "type": "number",
+                      "operation": "gt"
+                    },
+                    "id": "b774ccda-24fe-4dc4-9aae-5031b49ec40e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Eligible"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ed47417f-79fa-48f0-ae5e-171b437d2e59",
+                    "leftValue": "={{ $json[\"average_marks\"] }}",
+                    "rightValue": 70,
+                    "operator": {
+                      "type": "number",
+                      "operation": "lte"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Not Eligible"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        368,
+        16
+      ],
+      "id": "5a7ba77d-f5b8-45a6-b962-5120fdc28727",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5f674019-9cc3-44e8-a26f-7be6df9da4eb",
+              "name": "if average_marks > 70",
+              "value": "{   \"final_message\": \"🎉 Congratulations Vennela! You are eligible for the placement drive.\" }",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        656,
+        -16
+      ],
+      "id": "b3019451-9efa-4d89-870c-2dee9a6d057b",
+      "name": "Congratulations! You are eligible for the placement drive."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5f674019-9cc3-44e8-a26f-7be6df9da4eb",
+              "name": "if average_marks < 70",
+              "value": " ⚠ Sorry {{ $json[\"student_name\"] }}, you are not eligible. Please focus on improving your weak modules.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        656,
+        192
+      ],
+      "id": "2bdcd0a5-e0ce-4066-afc7-b1156a255771",
+      "name": "you are not eligible. Please focus on improving your weak modules."
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "average marks of da",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "average marks for ds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "average marks for ds": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "average marks of da": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Congratulations! You are eligible for the placement drive.",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "you are not eligible. Please focus on improving your weak modules.",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7e8fb2bc-7bc6-467c-bb73-1e540fe4895b",
+  "meta": {
+    "instanceId": "8c37e8a7c40357f1e9b6ad5fd60f74f6bba82e12bbd2d74a36a7f36162977c62"
+  },
+  "id": "XKfteg7l1Sf2RZU2",
+  "tags": []
+}
